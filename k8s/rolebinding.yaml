@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  namespace: default
+  labels:
+    app: app
+  name: leader
+subjects:
+  - kind: ServiceAccount
+    name: app-account
+    apiGroup: ""
+roleRef:
+  kind: Role
+  name: leader
+  apiGroup: ""
+  
